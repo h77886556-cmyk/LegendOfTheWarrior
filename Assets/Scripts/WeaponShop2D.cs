@@ -29,14 +29,18 @@ public class WeaponShop2D : MonoBehaviour
     public string EquippedWeaponId { get { return equippedWeaponId; } }
     public int ArmorLevel { get; private set; }
 
+    void Awake()
+    {
+        LoadOwnedWeapons();
+        equippedWeaponId = PlayerPrefs.GetString(EquippedKey, "iron_sword");
+        ArmorLevel = PlayerPrefs.GetInt(ArmorKey, 0);
+    }
+
     void Start()
     {
         if (!playerCombat) playerCombat = FindObjectOfType<PlayerController2D>()?.GetComponent<EnemyCombat2D>();
         if (!playerHealth) playerHealth = FindObjectOfType<PlayerController2D>()?.GetComponent<Health>();
 
-        LoadOwnedWeapons();
-        equippedWeaponId = PlayerPrefs.GetString(EquippedKey, "iron_sword");
-        ArmorLevel = PlayerPrefs.GetInt(ArmorKey, 0);
         ApplyEquipment();
     }
 
@@ -80,6 +84,10 @@ public class WeaponShop2D : MonoBehaviour
         Debug.Log("Armor upgraded to level " + ArmorLevel);
         return true;
     }
+
+    public bool IsWeaponOwned(string weaponId) { return ownedWeapons.Contains(weaponId); }
+
+    public ShopWeapon2D GetWeapon(string weaponId) { return FindWeapon(weaponId); }
 
     public int GetNextArmorPrice()
     {
