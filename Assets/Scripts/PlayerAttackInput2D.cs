@@ -13,8 +13,14 @@ public class PlayerAttackInput2D : MonoBehaviour
     {
         if (combat && Input.GetKeyDown(attackKey) && Time.time >= nextAttack)
         {
-            combat.Attack();
-            nextAttack = Time.time + cooldown;
+            TryAttack();
         }
+    }
+
+    public void TryAttack()
+    {
+        if (!combat || Time.time < nextAttack) return;
+        combat.Attack();
+        nextAttack = Time.time + cooldown;
     }
 }
