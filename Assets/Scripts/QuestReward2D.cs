@@ -13,23 +13,32 @@ public class QuestReward2D : MonoBehaviour
 {
     public List<QuestGoldReward2D> rewards = new List<QuestGoldReward2D>();
     QuestManager2D manager;
+    bool subscribed;
 
     void OnEnable()
     {
-        manager = QuestManager2D.Instance;
-        if (manager != null) manager.QuestCompleted += GiveReward;
+        TrySubscribe();
     }
 
     void Start()
     {
-        // Also support this component starting before the QuestManager.
-        if (manager == null) manager = QuestManager2D.Instance;
-        if (manager != null) manager.QuestCompleted += GiveReward;
+        // Handles scenes where QuestManager2D.Awake runs after this component's OnEnable.
+        TrySubscribe();
     }
 
     void OnDisable()
     {
-        if (manager != null) manager.QuestCompleted -= GiveReward;
+        if (subscribed && manager != null) manager.QuestCompleted -= GiveReward;
+        subscribed = false;
+    }
+
+    void TrySubscribe()
+    {
+        if (subscribed) return;
+        manager = QuestManager2D.Instance;
+        if (manager == null) return;
+        manager.QuestCompleted += GiveReward;
+        subscribed = true;
     }
 
     void GiveReward(QuestData2D quest)
