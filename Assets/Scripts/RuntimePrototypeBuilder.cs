@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Add this component to an empty GameObject, then press Play.
-// It creates a simple placeholder arena and combatants at runtime.
+// Builds a simple arena with a clearly fictional anime-style hero and enemies.
 public class RuntimePrototypeBuilder : MonoBehaviour
 {
     public int enemyCount = 3;
@@ -12,13 +12,13 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         CreateBlock("Background", new Vector2(0, 1), new Vector2(26, 16), new Color(0.08f, 0.10f, 0.17f), -10, false);
         CreateBlock("Arena Floor", new Vector2(0, -3f), new Vector2(arenaWidth, 0.6f), new Color(0.22f, 0.24f, 0.30f), 0, true);
 
-        GameObject player = CreateBlock("Hero Placeholder", new Vector2(0, -2.0f), new Vector2(0.9f, 1.6f), new Color(0.15f, 0.65f, 0.95f), 2, false);
+        GameObject player = CreateBlock("Hero - Original Anime Character", new Vector2(0, -2.0f), new Vector2(0.9f, 1.6f), Color.white, 2, false);
         player.tag = "Player";
         Rigidbody2D rb = player.AddComponent<Rigidbody2D>();
         rb.freezeRotation = true;
         rb.gravityScale = 3f;
         player.AddComponent<BoxCollider2D>();
-        Health playerHealth = player.AddComponent<Health>();
+        player.AddComponent<Health>();
         PlayerController2D controller = player.AddComponent<PlayerController2D>();
         controller.groundLayer = 1 << 0;
         GameObject check = new GameObject("Ground Check");
@@ -28,6 +28,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         EnemyCombat2D combat = player.AddComponent<EnemyCombat2D>();
         combat.enemyLayer = 1 << 8;
         player.AddComponent<PlayerAttackInput2D>();
+        CreateHeroVisual(player.transform);
 
         Camera cam = Camera.main;
         if (!cam)
@@ -55,6 +56,35 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         }
 
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J");
+    }
+
+    void CreateHeroVisual(Transform root)
+    {
+        // All parts are children of the gameplay root, so its collider and scripts stay unchanged.
+        CreatePart(root, "Long dark hair", new Vector2(-0.02f, 0.57f), new Vector2(0.72f, 0.50f), new Color(0.08f, 0.10f, 0.17f), 5);
+        CreatePart(root, "Face", new Vector2(0.08f, 0.48f), new Vector2(0.43f, 0.42f), new Color(0.95f, 0.70f, 0.52f), 6);
+        CreatePart(root, "Hair fringe", new Vector2(0.08f, 0.68f), new Vector2(0.48f, 0.20f), new Color(0.06f, 0.08f, 0.13f), 7);
+        CreatePart(root, "Anime eye", new Vector2(0.20f, 0.50f), new Vector2(0.07f, 0.035f), new Color(0.10f, 0.22f, 0.34f), 8);
+        CreatePart(root, "Blue tunic", new Vector2(0f, -0.02f), new Vector2(0.66f, 0.78f), new Color(0.08f, 0.30f, 0.62f), 5);
+        CreatePart(root, "Shoulder armor", new Vector2(0.30f, 0.20f), new Vector2(0.34f, 0.22f), new Color(0.22f, 0.68f, 0.88f), 6);
+        CreatePart(root, "Orange sash", new Vector2(-0.02f, -0.18f), new Vector2(0.70f, 0.12f), new Color(0.95f, 0.43f, 0.12f), 7);
+        CreatePart(root, "Left boot", new Vector2(-0.20f, -0.66f), new Vector2(0.28f, 0.22f), new Color(0.05f, 0.07f, 0.12f), 6);
+        CreatePart(root, "Right boot", new Vector2(0.20f, -0.66f), new Vector2(0.28f, 0.22f), new Color(0.05f, 0.07f, 0.12f), 6);
+        CreatePart(root, "Back scarf", new Vector2(-0.38f, 0.12f), new Vector2(0.48f, 0.16f), new Color(0.80f, 0.16f, 0.16f), 3);
+        CreatePart(root, "Practice blade", new Vector2(0.52f, -0.02f), new Vector2(0.12f, 0.95f), new Color(0.72f, 0.84f, 0.92f), 4);
+        CreatePart(root, "Blade grip", new Vector2(0.49f, -0.45f), new Vector2(0.20f, 0.12f), new Color(0.24f, 0.12f, 0.08f), 5);
+    }
+
+    void CreatePart(Transform parent, string partName, Vector2 localPosition, Vector2 size, Color color, int sortingOrder)
+    {
+        GameObject part = new GameObject(partName);
+        part.transform.SetParent(parent, false);
+        part.transform.localPosition = localPosition;
+        part.transform.localScale = new Vector3(size.x, size.y, 1f);
+        SpriteRenderer sr = part.AddComponent<SpriteRenderer>();
+        sr.sprite = Sprite.Create(Texture2D.whiteTexture, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f));
+        sr.color = color;
+        sr.sortingOrder = sortingOrder;
     }
 
     GameObject CreateBlock(string objectName, Vector2 position, Vector2 size, Color color, int sortingOrder, bool collider)
