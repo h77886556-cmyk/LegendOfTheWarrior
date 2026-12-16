@@ -6,7 +6,7 @@ public class EnemyVariant2D : MonoBehaviour
     public enum Style { Samurai, Rogue, ArmoredGuard }
     public Style style = Style.Samurai;
 
-    void Awake()
+    void Start()
     {
         EnemyAI2D ai = GetComponent<EnemyAI2D>();
         Health health = GetComponent<Health>();
@@ -43,5 +43,8 @@ public class EnemyVariant2D : MonoBehaviour
                 health.maxHealth = 140;
                 break;
         }
+
+        // Ensure CurrentHealth matches the selected preset after Health.Awake has run.
+        health.Heal(health.maxHealth);
     }
 }
