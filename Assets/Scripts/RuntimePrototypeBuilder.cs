@@ -66,7 +66,10 @@ public class RuntimePrototypeBuilder : MonoBehaviour
             ai.target = player.transform;
         }
 
-        CreateDragonSamuraiBoss(player.transform);
+        if (buildDragonLand)
+            CreateDragonLandEnemies(player.transform);
+        else
+            CreateDragonSamuraiBoss(player.transform);
         if (!buildDragonLand)
         {
             CreateDragonGate();
@@ -74,6 +77,26 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         }
 
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
+    }
+
+    void CreateDragonLandEnemies(Transform player)
+    {
+        CreateDragonLandEnemy("Ember Scout", new Vector2(5f, -2f), DragonLandEnemy2D.Type.EmberScout, player, new Vector2(0.8f, 1.45f));
+        CreateDragonLandEnemy("Lava Warrior", new Vector2(9f, -2f), DragonLandEnemy2D.Type.LavaWarrior, player, new Vector2(1.0f, 1.65f));
+        CreateDragonLandEnemy("Ancient Dragon Guardian", new Vector2(13f, -2f), DragonLandEnemy2D.Type.DragonGuardian, player, new Vector2(1.35f, 2.0f));
+    }
+
+    void CreateDragonLandEnemy(string enemyName, Vector2 position, DragonLandEnemy2D.Type type, Transform player, Vector2 size)
+    {
+        GameObject enemy = CreateBlock(enemyName, position, size, Color.white, 3, false);
+        enemy.layer = 8;
+        enemy.AddComponent<BoxCollider2D>();
+        enemy.AddComponent<Health>();
+        DragonLandEnemy2D brain = enemy.AddComponent<DragonLandEnemy2D>();
+        brain.enemyType = type;
+        brain.target = player;
+        CreatePart(enemy.transform, enemyName + " Helmet", new Vector2(0f, 0.62f), new Vector2(size.x * 0.8f, 0.28f), new Color(0.16f, 0.08f, 0.10f), 7);
+        CreatePart(enemy.transform, enemyName + " Ember Crest", new Vector2(0f, 0.88f), new Vector2(0.18f, 0.34f), new Color(1f, 0.48f, 0.08f), 8);
     }
 
     void CreateDragonGate()
