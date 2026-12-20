@@ -30,6 +30,8 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         player.AddComponent<PlayerAttackInput2D>();
         player.AddComponent<LineRenderer>();
         player.AddComponent<HeroSlashEffect2D>();
+        player.AddComponent<TrailRenderer>();
+        player.AddComponent<HeroDash2D>();
         CreateHeroVisual(player.transform);
 
         Camera cam = Camera.main;
