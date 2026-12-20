@@ -9,9 +9,9 @@ public class RuntimePrototypeBuilder : MonoBehaviour
 
     void Start()
     {
-        CreateBlock("Background", new Vector2(0, 1), new Vector2(26, 16), new Color(0.08f, 0.10f, 0.17f), -10, false);
+        CreateBlock("Background", new Vector2(0, 1), new Vector2(42, 16), new Color(0.08f, 0.10f, 0.17f), -10, false);
         gameObject.AddComponent<SamuraiKingdomBackdrop2D>();
-        CreateBlock("Arena Floor", new Vector2(0, -3f), new Vector2(arenaWidth, 0.6f), new Color(0.22f, 0.24f, 0.30f), 0, true);
+        CreateBlock("Arena Floor", new Vector2(0, -3f), new Vector2(40f, 0.6f), new Color(0.22f, 0.24f, 0.30f), 0, true);
 
         GameObject player = CreateBlock("Hero - Original Anime Character", new Vector2(0, -2.0f), new Vector2(0.9f, 1.6f), Color.white, 2, false);
         player.tag = "Player";
@@ -63,8 +63,36 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         }
 
         CreateDragonSamuraiBoss(player.transform);
+        CreateDragonGate();
+        CreateKingdomSeal();
 
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
+    }
+
+    void CreateDragonGate()
+    {
+        GameObject gate = new GameObject("Gate to Dragon Land");
+        gate.transform.position = new Vector3(15f, -1.55f, 0f);
+        CreatePart(gate.transform, "Portal Outer Frame", Vector2.zero, new Vector2(2.2f, 3.0f), new Color(0.18f, 0.48f, 0.62f), 2);
+        CreatePart(gate.transform, "Portal Inner Glow", new Vector2(0f, 0f), new Vector2(1.55f, 2.35f), new Color(0.15f, 0.75f, 0.95f), 3);
+        CreatePart(gate.transform, "Portal Core", new Vector2(0f, 0f), new Vector2(1.15f, 1.95f), new Color(0.08f, 0.14f, 0.28f), 4);
+        BoxCollider2D trigger = gate.AddComponent<BoxCollider2D>();
+        trigger.isTrigger = true;
+        trigger.size = new Vector2(2.4f, 3.2f);
+        WorldGate2D worldGate = gate.AddComponent<WorldGate2D>();
+        worldGate.destinationScene = "DragonLand";
+        worldGate.requiredSeals = 1;
+        worldGate.lockedMessage = "بوابة أرض التنانين مغلقة! اجمع ختم المملكة أولاً.";
+    }
+
+    void CreateKingdomSeal()
+    {
+        GameObject seal = CreateBlock("Samurai Kingdom Seal", new Vector2(-7f, -1.65f), new Vector2(0.55f, 0.55f), new Color(1f, 0.78f, 0.18f), 5, false);
+        CircleCollider2D trigger = seal.AddComponent<CircleCollider2D>();
+        trigger.isTrigger = true;
+        WorldSeal2D collectible = seal.AddComponent<WorldSeal2D>();
+        collectible.sealValue = 1;
+        CreatePart(seal.transform, "Seal Shine", Vector2.zero, new Vector2(0.18f, 0.18f), new Color(1f, 0.95f, 0.65f), 6);
     }
 
     void CreateDragonSamuraiBoss(Transform player)
