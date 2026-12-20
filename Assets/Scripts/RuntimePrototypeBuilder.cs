@@ -43,6 +43,8 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         player.AddComponent<DragonStrikeVfx2D>();
         player.AddComponent<PlayerSkills2D>();
         player.AddComponent<PlayerProgressSave2D>();
+        player.AddComponent<PlayerLevelSystem2D>();
+        player.AddComponent<PlayerLevelHUD2D>();
         CreateHeroVisual(player.transform);
 
         Camera cam = Camera.main;
@@ -68,6 +70,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
             enemy.layer = 8;
             enemy.AddComponent<BoxCollider2D>();
             enemy.AddComponent<Health>();
+            enemy.AddComponent<EnemyExperienceReward2D>();
             EnemyAI2D ai = enemy.AddComponent<EnemyAI2D>();
             ai.target = player.transform;
             if (buildDemonKingdom)
@@ -117,6 +120,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.layer = 8;
         boss.AddComponent<BoxCollider2D>();
         Health health = boss.AddComponent<Health>();
+        boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 150;
         health.maxHealth = 500;
         health.Heal(500);
         DemonKingBoss2D brain = boss.AddComponent<DemonKingBoss2D>();
@@ -137,6 +141,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.layer = 8;
         boss.AddComponent<BoxCollider2D>();
         boss.AddComponent<Health>();
+        boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 200;
         DragonOverlordBoss2D brain = boss.AddComponent<DragonOverlordBoss2D>();
         brain.target = player;
         CreatePart(boss.transform, "Overlord Crown", new Vector2(0f, 1.0f), new Vector2(1.45f, 0.38f), new Color(0.12f, 0.06f, 0.10f), 7);
@@ -161,6 +166,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         enemy.layer = 8;
         enemy.AddComponent<BoxCollider2D>();
         enemy.AddComponent<Health>();
+        enemy.AddComponent<EnemyExperienceReward2D>();
         DragonLandEnemy2D brain = enemy.AddComponent<DragonLandEnemy2D>();
         brain.enemyType = type;
         brain.target = player;
@@ -200,6 +206,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.layer = 8;
         boss.AddComponent<BoxCollider2D>();
         boss.AddComponent<Health>();
+        boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 100;
         DragonSamuraiBoss2D brain = boss.AddComponent<DragonSamuraiBoss2D>();
         brain.target = player.transform;
         CreatePart(boss.transform, "Dragon Samurai Helmet", new Vector2(0f, 0.72f), new Vector2(1.05f, 0.42f), new Color(0.12f, 0.08f, 0.13f), 7);
