@@ -8,6 +8,12 @@ public class EnemyAI2D : MonoBehaviour
     public int damage = 10;
     public float attackCooldown = 1.2f;
     float nextAttack;
+    void Awake()
+    {
+        if (GetComponent<EnemyExperienceReward2D>() == null)
+            gameObject.AddComponent<EnemyExperienceReward2D>();
+    }
+
     void Update()
     {
         if (!target) return;
