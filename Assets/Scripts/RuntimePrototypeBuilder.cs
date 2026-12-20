@@ -11,6 +11,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
 
     void Start()
     {
+        EnsureGoldWallet();
         CreateBlock("Background", new Vector2(0, 1), new Vector2(42, 16), new Color(0.08f, 0.10f, 0.17f), -10, false);
         if (buildDemonKingdom)
             gameObject.AddComponent<DemonKingdomBackdrop2D>();
@@ -99,6 +100,13 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
     }
 
+    void EnsureGoldWallet()
+    {
+        if (GoldWallet2D.Instance != null || FindObjectOfType<GoldWallet2D>() != null) return;
+        GameObject walletObject = new GameObject("Gold Wallet");
+        walletObject.AddComponent<GoldWallet2D>();
+    }
+
     void CreateDemonGate()
     {
         GameObject gate = new GameObject("Gate to Demon Kingdom");
@@ -122,6 +130,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.AddComponent<BoxCollider2D>();
         Health health = boss.AddComponent<Health>();
         boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 150;
+        boss.AddComponent<BossTreasureReward2D>().goldAmount = 500;
         health.maxHealth = 500;
         health.Heal(500);
         DemonKingBoss2D brain = boss.AddComponent<DemonKingBoss2D>();
@@ -143,6 +152,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.AddComponent<BoxCollider2D>();
         boss.AddComponent<Health>();
         boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 200;
+        boss.AddComponent<BossTreasureReward2D>().goldAmount = 350;
         DragonOverlordBoss2D brain = boss.AddComponent<DragonOverlordBoss2D>();
         brain.target = player;
         CreatePart(boss.transform, "Overlord Crown", new Vector2(0f, 1.0f), new Vector2(1.45f, 0.38f), new Color(0.12f, 0.06f, 0.10f), 7);
@@ -208,6 +218,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.AddComponent<BoxCollider2D>();
         boss.AddComponent<Health>();
         boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 100;
+        boss.AddComponent<BossTreasureReward2D>().goldAmount = 150;
         DragonSamuraiBoss2D brain = boss.AddComponent<DragonSamuraiBoss2D>();
         brain.target = player.transform;
         CreatePart(boss.transform, "Dragon Samurai Helmet", new Vector2(0f, 0.72f), new Vector2(1.05f, 0.42f), new Color(0.12f, 0.08f, 0.13f), 7);
