@@ -4,6 +4,7 @@ using UnityEngine;
 public class BossTreasureReward2D : MonoBehaviour
 {
     [Min(1)] public int goldAmount = 150;
+    public string legendaryWeaponId;
     public Vector2 spawnOffset = new Vector2(0f, 0.45f);
     Health health;
     bool spawned;
@@ -40,5 +41,6 @@ public class BossTreasureReward2D : MonoBehaviour
 
         BossTreasureChest2D loot = chest.AddComponent<BossTreasureChest2D>();
         loot.goldAmount = goldAmount;
+        loot.legendaryWeaponId = legendaryWeaponId;
     }
 }
