@@ -79,11 +79,28 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
     }
 
+    void CreateDragonOverlord(Transform player)
+    {
+        GameObject boss = CreateBlock("Dragon Overlord - Final Boss", new Vector2(17f, -1.85f), new Vector2(2.0f, 2.5f), new Color(0.38f, 0.12f, 0.16f), 4, false);
+        boss.layer = 8;
+        boss.AddComponent<BoxCollider2D>();
+        boss.AddComponent<Health>();
+        DragonOverlordBoss2D brain = boss.AddComponent<DragonOverlordBoss2D>();
+        brain.target = player;
+        CreatePart(boss.transform, "Overlord Crown", new Vector2(0f, 1.0f), new Vector2(1.45f, 0.38f), new Color(0.12f, 0.06f, 0.10f), 7);
+        CreatePart(boss.transform, "Left Dragon Horn", new Vector2(-0.78f, 1.30f), new Vector2(0.30f, 0.72f), new Color(1f, 0.35f, 0.04f), 8);
+        CreatePart(boss.transform, "Right Dragon Horn", new Vector2(0.78f, 1.30f), new Vector2(0.30f, 0.72f), new Color(1f, 0.35f, 0.04f), 8);
+        CreatePart(boss.transform, "Ancient Flame Core", new Vector2(0f, 0.12f), new Vector2(0.55f, 0.55f), new Color(1f, 0.72f, 0.08f), 9);
+        CreatePart(boss.transform, "Left Wing", new Vector2(-1.05f, 0.25f), new Vector2(0.70f, 1.10f), new Color(0.20f, 0.06f, 0.12f), 3);
+        CreatePart(boss.transform, "Right Wing", new Vector2(1.05f, 0.25f), new Vector2(0.70f, 1.10f), new Color(0.20f, 0.06f, 0.12f), 3);
+    }
+
     void CreateDragonLandEnemies(Transform player)
     {
         CreateDragonLandEnemy("Ember Scout", new Vector2(5f, -2f), DragonLandEnemy2D.Type.EmberScout, player, new Vector2(0.8f, 1.45f));
         CreateDragonLandEnemy("Lava Warrior", new Vector2(9f, -2f), DragonLandEnemy2D.Type.LavaWarrior, player, new Vector2(1.0f, 1.65f));
-        CreateDragonLandEnemy("Ancient Dragon Guardian", new Vector2(13f, -2f), DragonLandEnemy2D.Type.DragonGuardian, player, new Vector2(1.35f, 2.0f));
+        CreateDragonLandEnemy("Ancient Dragon Guardian", new Vector2(10f, -2f), DragonLandEnemy2D.Type.DragonGuardian, player, new Vector2(1.35f, 2.0f));
+        CreateDragonOverlord(player);
     }
 
     void CreateDragonLandEnemy(string enemyName, Vector2 position, DragonLandEnemy2D.Type type, Transform player, Vector2 size)
