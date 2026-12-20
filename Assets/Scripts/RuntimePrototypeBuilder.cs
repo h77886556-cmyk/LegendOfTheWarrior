@@ -79,7 +79,10 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         if (buildDemonKingdom)
             CreateDemonKing(player.transform);
         else if (buildDragonLand)
+        {
             CreateDragonLandEnemies(player.transform);
+            CreateDemonGate();
+        }
         else
             CreateDragonSamuraiBoss(player.transform);
         if (!buildDragonLand && !buildDemonKingdom)
@@ -89,6 +92,22 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         }
 
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
+    }
+
+    void CreateDemonGate()
+    {
+        GameObject gate = new GameObject("Gate to Demon Kingdom");
+        gate.transform.position = new Vector3(-15f, -1.55f, 0f);
+        CreatePart(gate.transform, "Demon Portal Frame", Vector2.zero, new Vector2(2.2f, 3.0f), new Color(0.55f, 0.05f, 0.12f), 2);
+        CreatePart(gate.transform, "Demon Portal Glow", Vector2.zero, new Vector2(1.5f, 2.3f), new Color(0.9f, 0.08f, 0.12f), 3);
+        CreatePart(gate.transform, "Demon Portal Core", Vector2.zero, new Vector2(1.1f, 1.9f), new Color(0.035f, 0.01f, 0.05f), 4);
+        BoxCollider2D trigger = gate.AddComponent<BoxCollider2D>();
+        trigger.isTrigger = true;
+        trigger.size = new Vector2(2.4f, 3.2f);
+        WorldGate2D worldGate = gate.AddComponent<WorldGate2D>();
+        worldGate.destinationScene = "DemonKingdom";
+        worldGate.requiredKingdomClear = "DragonLand";
+        worldGate.lockedMessage = "اهزم سيد التنانين أولاً لفتح بوابة مملكة الشياطين!";
     }
 
     void CreateDemonKing(Transform player)
