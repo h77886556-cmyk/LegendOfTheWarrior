@@ -34,11 +34,16 @@ public class HeroDragonTransformation2D : MonoBehaviour
         levels = GetComponent<PlayerLevelSystem2D>();
         combat = GetComponent<EnemyCombat2D>();
         skills = GetComponent<PlayerSkills2D>();
+        originalScale = transform.localScale;
+        originalDamage = combat.damage;
+    }
+
+    void Start()
+    {
+        // RuntimePrototypeBuilder creates the hero's visual child sprites after adding components.
         heroSprites = GetComponentsInChildren<SpriteRenderer>(true);
         originalColors = new Color[heroSprites.Length];
         for (int i = 0; i < heroSprites.Length; i++) originalColors[i] = heroSprites[i].color;
-        originalScale = transform.localScale;
-        originalDamage = combat.damage;
     }
 
     void Update()
@@ -84,7 +89,7 @@ public class HeroDragonTransformation2D : MonoBehaviour
         IsTransformed = false;
         ActiveForm = 0;
         RemainingTime = 0f;
-        combat.damage = originalDamage;
+        combat.damage = 20 + (levels.Level - 1) * 4;
         transform.localScale = originalScale;
         for (int i = 0; i < heroSprites.Length; i++)
             if (heroSprites[i] != null) heroSprites[i].color = originalColors[i];
