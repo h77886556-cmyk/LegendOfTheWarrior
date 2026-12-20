@@ -61,10 +61,10 @@ public class RuntimePrototypeBuilder : MonoBehaviour
             ai.target = player.transform;
         }
 
-        Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J");
+        CreateDragonSamuraiBoss(player.transform);\n\n        Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
     }
 
-    void CreateHeroVisual(Transform root)
+    void CreateDragonSamuraiBoss(Transform player)\n    {\n        GameObject boss = CreateBlock("Dragon Samurai Boss", new Vector2(9f, -2.0f), new Vector2(1.25f, 1.9f), new Color(0.42f, 0.12f, 0.18f), 3, false);\n        boss.layer = 8;\n        boss.AddComponent<BoxCollider2D>();\n        boss.AddComponent<Health>();\n        DragonSamuraiBoss2D brain = boss.AddComponent<DragonSamuraiBoss2D>();\n        brain.target = player.transform;\n        CreatePart(boss.transform, "Dragon Samurai Helmet", new Vector2(0f, 0.72f), new Vector2(1.05f, 0.42f), new Color(0.12f, 0.08f, 0.13f), 7);\n        CreatePart(boss.transform, "Left Dragon Horn", new Vector2(-0.48f, 0.98f), new Vector2(0.18f, 0.48f), new Color(0.92f, 0.32f, 0.08f), 8);\n        CreatePart(boss.transform, "Right Dragon Horn", new Vector2(0.48f, 0.98f), new Vector2(0.18f, 0.48f), new Color(0.92f, 0.32f, 0.08f), 8);\n        CreatePart(boss.transform, "Crimson Chest Armor", new Vector2(0f, 0.05f), new Vector2(0.9f, 0.78f), new Color(0.55f, 0.08f, 0.12f), 6);\n    }\n\n    void CreateHeroVisual(Transform root)
     {
         // All parts are children of the gameplay root, so its collider and scripts stay unchanged.
         CreatePart(root, "Long dark hair", new Vector2(-0.02f, 0.57f), new Vector2(0.72f, 0.50f), new Color(0.08f, 0.10f, 0.17f), 5);
