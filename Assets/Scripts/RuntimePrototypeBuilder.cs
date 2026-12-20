@@ -28,6 +28,8 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         EnemyCombat2D combat = player.AddComponent<EnemyCombat2D>();
         combat.enemyLayer = 1 << 8;
         player.AddComponent<PlayerAttackInput2D>();
+        player.AddComponent<LineRenderer>();
+        player.AddComponent<HeroSlashEffect2D>();
         CreateHeroVisual(player.transform);
 
         Camera cam = Camera.main;
