@@ -7,11 +7,14 @@ public class RuntimePrototypeBuilder : MonoBehaviour
     public int enemyCount = 3;
     public float arenaWidth = 22f;
     public bool buildDragonLand = false;
+    public bool buildDemonKingdom = false;
 
     void Start()
     {
         CreateBlock("Background", new Vector2(0, 1), new Vector2(42, 16), new Color(0.08f, 0.10f, 0.17f), -10, false);
-        if (buildDragonLand)
+        if (buildDemonKingdom)
+            gameObject.AddComponent<DemonKingdomBackdrop2D>();
+        else if (buildDragonLand)
             gameObject.AddComponent<DragonLandBackdrop2D>();
         else
             gameObject.AddComponent<SamuraiKingdomBackdrop2D>();
@@ -58,25 +61,54 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         for (int i = 0; i < enemyCount; i++)
         {
             float x = (i % 2 == 0 ? 1 : -1) * (3.5f + i * 1.1f);
-            GameObject enemy = CreateBlock("Samurai Enemy " + (i + 1), new Vector2(x, -2.0f), new Vector2(0.85f, 1.5f), new Color(0.85f, 0.22f, 0.20f), 2, false);
+            string enemyName = buildDemonKingdom ? "Demon Rogue " + (i + 1) : "Samurai Enemy " + (i + 1);
+            Color enemyColor = buildDemonKingdom ? new Color(0.35f, 0.08f, 0.18f) : new Color(0.85f, 0.22f, 0.20f);
+            GameObject enemy = CreateBlock(enemyName, new Vector2(x, -2.0f), new Vector2(0.85f, 1.5f), enemyColor, 2, false);
             enemy.layer = 8;
             enemy.AddComponent<BoxCollider2D>();
             enemy.AddComponent<Health>();
             EnemyAI2D ai = enemy.AddComponent<EnemyAI2D>();
             ai.target = player.transform;
+            if (buildDemonKingdom)
+            {
+                EnemyVariant2D variant = enemy.AddComponent<EnemyVariant2D>();
+                variant.style = i == 0 ? EnemyVariant2D.Style.Rogue : EnemyVariant2D.Style.ArmoredGuard;
+            }
         }
 
-        if (buildDragonLand)
+        if (buildDemonKingdom)
+            CreateDemonKing(player.transform);
+        else if (buildDragonLand)
             CreateDragonLandEnemies(player.transform);
         else
             CreateDragonSamuraiBoss(player.transform);
-        if (!buildDragonLand)
+        if (!buildDragonLand && !buildDemonKingdom)
         {
             CreateDragonGate();
             CreateKingdomSeal();
         }
 
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
+    }
+
+    void CreateDemonKing(Transform player)
+    {
+        GameObject boss = CreateBlock("Demon King - Final Boss", new Vector2(14f, -1.75f), new Vector2(2.0f, 2.7f), new Color(0.18f, 0.035f, 0.10f), 4, false);
+        boss.layer = 8;
+        boss.AddComponent<BoxCollider2D>();
+        Health health = boss.AddComponent<Health>();
+        health.maxHealth = 500;
+        health.Heal(500);
+        DemonKingBoss2D brain = boss.AddComponent<DemonKingBoss2D>();
+        brain.target = player;
+        brain.normalDamage = 22;
+        brain.enragedDamage = 36;
+        CreatePart(boss.transform, "Demon King Crown", new Vector2(0f, 1.15f), new Vector2(1.5f, 0.42f), new Color(0.08f, 0.025f, 0.06f), 7);
+        CreatePart(boss.transform, "Demon King Left Horn", new Vector2(-0.72f, 1.42f), new Vector2(0.28f, 0.75f), new Color(0.72f, 0.08f, 0.12f), 8);
+        CreatePart(boss.transform, "Demon King Right Horn", new Vector2(0.72f, 1.42f), new Vector2(0.28f, 0.75f), new Color(0.72f, 0.08f, 0.12f), 8);
+        CreatePart(boss.transform, "Demon Heart", new Vector2(0f, 0.12f), new Vector2(0.52f, 0.58f), new Color(1f, 0.08f, 0.04f), 9);
+        CreatePart(boss.transform, "Demon Left Wing", new Vector2(-1.08f, 0.30f), new Vector2(0.82f, 1.3f), new Color(0.07f, 0.025f, 0.08f), 3);
+        CreatePart(boss.transform, "Demon Right Wing", new Vector2(1.08f, 0.30f), new Vector2(0.82f, 1.3f), new Color(0.07f, 0.025f, 0.08f), 3);
     }
 
     void CreateDragonOverlord(Transform player)
