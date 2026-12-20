@@ -42,6 +42,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         player.AddComponent<HeroDash2D>();
         player.AddComponent<DragonStrikeVfx2D>();
         player.AddComponent<PlayerSkills2D>();
+        player.AddComponent<PlayerProgressSave2D>();
         CreateHeroVisual(player.transform);
 
         Camera cam = Camera.main;
