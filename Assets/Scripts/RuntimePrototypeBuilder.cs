@@ -6,11 +6,15 @@ public class RuntimePrototypeBuilder : MonoBehaviour
 {
     public int enemyCount = 3;
     public float arenaWidth = 22f;
+    public bool buildDragonLand = false;
 
     void Start()
     {
         CreateBlock("Background", new Vector2(0, 1), new Vector2(42, 16), new Color(0.08f, 0.10f, 0.17f), -10, false);
-        gameObject.AddComponent<SamuraiKingdomBackdrop2D>();
+        if (buildDragonLand)
+            gameObject.AddComponent<DragonLandBackdrop2D>();
+        else
+            gameObject.AddComponent<SamuraiKingdomBackdrop2D>();
         CreateBlock("Arena Floor", new Vector2(0, -3f), new Vector2(40f, 0.6f), new Color(0.22f, 0.24f, 0.30f), 0, true);
 
         GameObject player = CreateBlock("Hero - Original Anime Character", new Vector2(0, -2.0f), new Vector2(0.9f, 1.6f), Color.white, 2, false);
@@ -63,8 +67,11 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         }
 
         CreateDragonSamuraiBoss(player.transform);
-        CreateDragonGate();
-        CreateKingdomSeal();
+        if (!buildDragonLand)
+        {
+            CreateDragonGate();
+            CreateKingdomSeal();
+        }
 
         Debug.Log("Prototype arena created. Move: A/D or arrows | Jump: Space | Attack: J | Dash: Left Shift | Dragon Strike: E");
     }
