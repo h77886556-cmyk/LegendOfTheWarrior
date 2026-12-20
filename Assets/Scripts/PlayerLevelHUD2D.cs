@@ -4,9 +4,14 @@ using UnityEngine;
 public class PlayerLevelHUD2D : MonoBehaviour
 {
     PlayerLevelSystem2D levels;
+    PlayerSkills2D skills;
     GUIStyle style;
 
-    void Awake() { levels = GetComponent<PlayerLevelSystem2D>(); }
+    void Awake()
+    {
+        levels = GetComponent<PlayerLevelSystem2D>();
+        skills = GetComponent<PlayerSkills2D>();
+    }
 
     void OnGUI()
     {
@@ -24,5 +29,10 @@ public class PlayerLevelHUD2D : MonoBehaviour
         float progress = Mathf.Clamp01((float)levels.Experience / levels.ExperienceToNextLevel);
         GUI.Box(new Rect(22, 46, width - 20, 12), GUIContent.none);
         GUI.Box(new Rect(22, 46, (width - 20) * progress, 12), GUIContent.none);
+        if (skills != null)
+        {
+            GUI.Label(new Rect(22, 62, width + 100, 24),
+                "اللهب " + skills.GetCurrentFlameDamage() + "  |  ضربة التنين " + skills.GetCurrentDragonDamage(), style);
+        }
     }
 }
