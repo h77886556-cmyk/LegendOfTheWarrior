@@ -23,7 +23,7 @@ public class PlayerLevelHUD2D : MonoBehaviour
             style.normal.textColor = Color.white;
         }
         float width = Mathf.Min(300f, Screen.width * 0.48f);
-        GUI.Box(new Rect(12, 12, width, 62), GUIContent.none);
+        GUI.Box(new Rect(12, 12, width + 110, 88), GUIContent.none);
         GUI.Label(new Rect(22, 16, width - 20, 25),
             "المستوى " + levels.Level + "   XP " + levels.Experience + "/" + levels.ExperienceToNextLevel, style);
         float progress = Mathf.Clamp01((float)levels.Experience / levels.ExperienceToNextLevel);
