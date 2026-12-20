@@ -41,6 +41,7 @@ public class WeaponShop2D : MonoBehaviour
         if (!playerCombat) playerCombat = FindObjectOfType<PlayerController2D>()?.GetComponent<EnemyCombat2D>();
         if (!playerHealth) playerHealth = FindObjectOfType<PlayerController2D>()?.GetComponent<Health>();
 
+        LoadOwnedWeapons();
         ApplyEquipment();
     }
 
