@@ -158,6 +158,7 @@ public class DragonOverlordBoss2D : MonoBehaviour
     {
         defeated = true;
         StopAllCoroutines();
+        WorldProgress2D.MarkKingdomCleared("DragonLand");
         Debug.Log("Dragon Overlord defeated! Dragon Land is liberated.");
         enabled = false;
     }
