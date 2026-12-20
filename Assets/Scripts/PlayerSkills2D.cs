@@ -21,6 +21,7 @@ public class PlayerSkills2D : MonoBehaviour
     int facing = 1;
     DragonStrikeVfx2D dragonVfx;
     PlayerLevelSystem2D levelSystem;
+    HeroDragonTransformation2D transformation;
 
     void Awake()
     {
@@ -32,6 +33,7 @@ public class PlayerSkills2D : MonoBehaviour
     void Start()
     {
         levelSystem = GetComponent<PlayerLevelSystem2D>();
+        transformation = GetComponent<HeroDragonTransformation2D>();
         energyMax = GetEnergyCapacityForLevel();
         Energy = Mathf.Min(Energy, energyMax);
     }
@@ -45,8 +47,26 @@ public class PlayerSkills2D : MonoBehaviour
         }
     }
 
-    int GetFlameDamageForLevel() { return flameDamage + (CurrentHeroLevel - 1) * 5; }
-    int GetDragonDamageForLevel() { return dragonDamage + (CurrentHeroLevel - 1) * 12; }
+    int GetFlameDamageForLevel()
+    {
+        int value = flameDamage + (CurrentHeroLevel - 1) * 5;
+        return transformation != null && transformation.IsTransformed
+            ? Mathf.RoundToInt(value * transformation.SkillDamageMultiplier) : value;
+    }
+
+    int GetDragonDamageForLevel()
+    {
+        int value = dragonDamage + (CurrentHeroLevel - 1) * 12;
+        return transformation != null && transformation.IsTransformed
+            ? Mathf.RoundToInt(value * transformation.SkillDamageMultiplier) : value;
+    }
+
+    public bool TrySpendEnergy(float amount)
+    {
+        if (amount < 0f || Energy < amount) return false;
+        Energy -= amount;
+        return true;
+    }
     float GetEnergyCapacityForLevel() { return 100f + Mathf.Max(0, (CurrentHeroLevel - 1) / 3) * 10f; }
 
     void Update()
