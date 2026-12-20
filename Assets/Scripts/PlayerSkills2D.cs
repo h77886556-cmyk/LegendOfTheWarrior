@@ -38,6 +38,11 @@ public class PlayerSkills2D : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.E)) CastDragonStrike();
     }
 
+    public void RestoreEnergy(float amount)
+    {
+        Energy = Mathf.Clamp(amount, 0f, energyMax);
+    }
+
     public bool CastFlameBurst()
     {
         if (Time.time < nextFlameTime || Energy < flameCost) return false;
