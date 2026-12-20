@@ -36,6 +36,13 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         controller.groundCheck = check.transform;
         EnemyCombat2D combat = player.AddComponent<EnemyCombat2D>();
         combat.enemyLayer = 1 << 8;
+        WeaponShop2D weaponShop = player.AddComponent<WeaponShop2D>();
+        weaponShop.playerCombat = combat;
+        weaponShop.playerHealth = player.GetComponent<Health>();
+        weaponShop.weapons.Add(new ShopWeapon2D { weaponId = "iron_sword", displayName = "Iron Sword", price = 0, damage = 20 });
+        weaponShop.weapons.Add(new ShopWeapon2D { weaponId = "dragon_fang", displayName = "Dragon Fang", price = 900, damage = 42 });
+        weaponShop.weapons.Add(new ShopWeapon2D { weaponId = "void_edge", displayName = "Void Edge", price = 1200, damage = 55 });
+        weaponShop.weapons.Add(new ShopWeapon2D { weaponId = "crimson_tempest", displayName = "Crimson Tempest", price = 1500, damage = 68 });
         player.AddComponent<PlayerAttackInput2D>();
         player.AddComponent<LineRenderer>();
         player.AddComponent<HeroSlashEffect2D>();
@@ -130,7 +137,9 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.AddComponent<BoxCollider2D>();
         Health health = boss.AddComponent<Health>();
         boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 150;
-        boss.AddComponent<BossTreasureReward2D>().goldAmount = 500;
+        BossTreasureReward2D demonLoot = boss.AddComponent<BossTreasureReward2D>();
+        demonLoot.goldAmount = 500;
+        demonLoot.legendaryWeaponId = "void_edge";
         health.maxHealth = 500;
         health.Heal(500);
         DemonKingBoss2D brain = boss.AddComponent<DemonKingBoss2D>();
@@ -152,7 +161,9 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.AddComponent<BoxCollider2D>();
         boss.AddComponent<Health>();
         boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 200;
-        boss.AddComponent<BossTreasureReward2D>().goldAmount = 350;
+        BossTreasureReward2D dragonLoot = boss.AddComponent<BossTreasureReward2D>();
+        dragonLoot.goldAmount = 350;
+        dragonLoot.legendaryWeaponId = "dragon_fang";
         DragonOverlordBoss2D brain = boss.AddComponent<DragonOverlordBoss2D>();
         brain.target = player;
         CreatePart(boss.transform, "Overlord Crown", new Vector2(0f, 1.0f), new Vector2(1.45f, 0.38f), new Color(0.12f, 0.06f, 0.10f), 7);
@@ -218,7 +229,9 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         boss.AddComponent<BoxCollider2D>();
         boss.AddComponent<Health>();
         boss.AddComponent<EnemyExperienceReward2D>().experienceReward = 100;
-        boss.AddComponent<BossTreasureReward2D>().goldAmount = 150;
+        BossTreasureReward2D samuraiLoot = boss.AddComponent<BossTreasureReward2D>();
+        samuraiLoot.goldAmount = 150;
+        samuraiLoot.legendaryWeaponId = "crimson_tempest";
         DragonSamuraiBoss2D brain = boss.AddComponent<DragonSamuraiBoss2D>();
         brain.target = player.transform;
         CreatePart(boss.transform, "Dragon Samurai Helmet", new Vector2(0f, 0.72f), new Vector2(1.05f, 0.42f), new Color(0.12f, 0.08f, 0.13f), 7);
