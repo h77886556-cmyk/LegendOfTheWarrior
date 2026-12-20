@@ -19,10 +19,12 @@ public class PlayerSkills2D : MonoBehaviour
     float nextFlameTime;
     float nextDragonTime;
     int facing = 1;
+    DragonStrikeVfx2D dragonVfx;
 
     void Awake()
     {
         Energy = energyMax;
+        dragonVfx = GetComponent<DragonStrikeVfx2D>();
         if (enemyLayer.value == 0) enemyLayer = 1 << 8;
     }
 
@@ -52,6 +54,7 @@ public class PlayerSkills2D : MonoBehaviour
         Energy -= dragonCost;
         nextDragonTime = Time.time + dragonCooldown;
         DamageEnemies(dragonDamage, dragonRadius);
+        if (dragonVfx) dragonVfx.Play(dragonRadius);
         Debug.Log("Dragon Strike!");
         return true;
     }
