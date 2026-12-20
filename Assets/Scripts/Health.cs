@@ -21,6 +21,13 @@ public class Health : MonoBehaviour
         if (CurrentHealth == 0) Died?.Invoke();
     }
 
+    public void RestoreHealth(int amount)
+    {
+        CurrentHealth = Mathf.Clamp(amount, 0, maxHealth);
+        Changed?.Invoke(CurrentHealth, maxHealth);
+        if (CurrentHealth == 0) Died?.Invoke();
+    }
+
     public void Heal(int amount)
     {
         CurrentHealth = Mathf.Min(maxHealth, CurrentHealth + Mathf.Abs(amount));
