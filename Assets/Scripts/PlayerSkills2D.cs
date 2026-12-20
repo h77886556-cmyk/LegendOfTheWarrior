@@ -20,6 +20,7 @@ public class PlayerSkills2D : MonoBehaviour
     float nextDragonTime;
     int facing = 1;
     DragonStrikeVfx2D dragonVfx;
+    PlayerLevelSystem2D levelSystem;
 
     void Awake()
     {
@@ -27,6 +28,26 @@ public class PlayerSkills2D : MonoBehaviour
         dragonVfx = GetComponent<DragonStrikeVfx2D>();
         if (enemyLayer.value == 0) enemyLayer = 1 << 8;
     }
+
+    void Start()
+    {
+        levelSystem = GetComponent<PlayerLevelSystem2D>();
+        energyMax = GetEnergyCapacityForLevel();
+        Energy = Mathf.Min(Energy, energyMax);
+    }
+
+    int CurrentHeroLevel
+    {
+        get
+        {
+            if (levelSystem == null) levelSystem = GetComponent<PlayerLevelSystem2D>();
+            return levelSystem != null ? levelSystem.Level : 1;
+        }
+    }
+
+    int GetFlameDamageForLevel() { return flameDamage + (CurrentHeroLevel - 1) * 5; }
+    int GetDragonDamageForLevel() { return dragonDamage + (CurrentHeroLevel - 1) * 12; }
+    float GetEnergyCapacityForLevel() { return 100f + Mathf.Max(0, (CurrentHeroLevel - 1) / 3) * 10f; }
 
     void Update()
     {
@@ -43,12 +64,15 @@ public class PlayerSkills2D : MonoBehaviour
         Energy = Mathf.Clamp(amount, 0f, energyMax);
     }
 
+    public int GetCurrentFlameDamage() { return GetFlameDamageForLevel(); }
+    public int GetCurrentDragonDamage() { return GetDragonDamageForLevel(); }
+
     public bool CastFlameBurst()
     {
         if (Time.time < nextFlameTime || Energy < flameCost) return false;
         Energy -= flameCost;
         nextFlameTime = Time.time + flameCooldown;
-        DamageEnemies(flameDamage, flameRadius);
+        DamageEnemies(GetFlameDamageForLevel(), flameRadius);
         Debug.Log("Flame Burst!");
         return true;
     }
@@ -58,7 +82,7 @@ public class PlayerSkills2D : MonoBehaviour
         if (Time.time < nextDragonTime || Energy < dragonCost) return false;
         Energy -= dragonCost;
         nextDragonTime = Time.time + dragonCooldown;
-        DamageEnemies(dragonDamage, dragonRadius);
+        DamageEnemies(GetDragonDamageForLevel(), dragonRadius);
         if (dragonVfx) dragonVfx.Play(dragonRadius);
         Debug.Log("Dragon Strike!");
         return true;
