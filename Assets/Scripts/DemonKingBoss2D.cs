@@ -73,6 +73,7 @@ public class DemonKingBoss2D : MonoBehaviour
     void OnDefeated()
     {
         defeated = true;
+        WorldProgress2D.MarkKingdomCleared("DemonKingdom");
         Debug.Log("Demon King defeated!");
         enabled = false;
     }
