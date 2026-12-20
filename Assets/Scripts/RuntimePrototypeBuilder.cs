@@ -44,6 +44,7 @@ public class RuntimePrototypeBuilder : MonoBehaviour
         player.AddComponent<PlayerSkills2D>();
         player.AddComponent<PlayerProgressSave2D>();
         player.AddComponent<PlayerLevelSystem2D>();
+        player.AddComponent<HeroDragonTransformation2D>();
         player.AddComponent<PlayerLevelHUD2D>();
         CreateHeroVisual(player.transform);
 
