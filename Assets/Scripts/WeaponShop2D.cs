@@ -85,6 +85,20 @@ public class WeaponShop2D : MonoBehaviour
         return true;
     }
 
+    public bool UnlockWeapon(string weaponId, bool equipImmediately = true)
+    {
+        ShopWeapon2D weapon = FindWeapon(weaponId);
+        if (weapon == null || string.IsNullOrEmpty(weaponId)) return false;
+        if (!ownedWeapons.Contains(weaponId))
+        {
+            ownedWeapons.Add(weaponId);
+            PlayerPrefs.SetInt(OwnedKey(weaponId), 1);
+            PlayerPrefs.Save();
+        }
+        Debug.Log("Legendary weapon unlocked: " + weapon.displayName);
+        return !equipImmediately || EquipWeapon(weaponId);
+    }
+
     public bool IsWeaponOwned(string weaponId) { return ownedWeapons.Contains(weaponId); }
 
     public ShopWeapon2D GetWeapon(string weaponId) { return FindWeapon(weaponId); }
