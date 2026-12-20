@@ -14,6 +14,7 @@ public class HeroDragonTransformation2D : MonoBehaviour
 
     public bool IsTransformed { get; private set; }
     public int ActiveForm { get; private set; }
+    public float SkillDamageMultiplier { get { return ActiveForm == 2 ? 2f : (ActiveForm == 1 ? 1.5f : 1f); } }
     public float RemainingTime { get; private set; }
     public float CooldownRemaining { get { return Mathf.Max(0f, nextReadyTime - Time.time); } }
 
