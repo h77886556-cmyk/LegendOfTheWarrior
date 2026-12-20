@@ -4,6 +4,7 @@ using UnityEngine;
 public class BossTreasureChest2D : MonoBehaviour
 {
     [Min(1)] public int goldAmount = 150;
+    public string legendaryWeaponId;
     bool collected;
 
     void Awake()
@@ -25,6 +26,12 @@ public class BossTreasureChest2D : MonoBehaviour
 
         collected = true;
         wallet.AddGold(goldAmount);
+        if (!string.IsNullOrEmpty(legendaryWeaponId))
+        {
+            WeaponShop2D shop = FindObjectOfType<WeaponShop2D>();
+            if (shop != null && !shop.UnlockWeapon(legendaryWeaponId))
+                Debug.LogWarning("Treasure weapon is not configured in WeaponShop2D: " + legendaryWeaponId);
+        }
         Debug.Log("Boss treasure collected: +" + goldAmount + " gold!");
         Destroy(gameObject);
     }
